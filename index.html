@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acompanhamento do Bolão — Mega-Sena (Somente leitura)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="readonly-mode">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">M</div>
+        <div>
+          <h1>Acompanhamento do Bolão — Mega-Sena</h1>
+          <p>Visualização em tempo real • Modo somente leitura</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <span class="readonly-pill" aria-label="Modo somente leitura">Somente leitura</span>
+        <button type="button" class="btn-header" id="btnPrint">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="storageWarning" class="storage-warning" role="alert">
+      O armazenamento local (localStorage) não está disponível neste navegador. Os dados serão exibidos diretamente da nuvem enquanto a página estiver aberta.
+    </div>
+
+    <!-- RESUMO DO BOLÃO -->
+    <section aria-label="Resumo do bolão" class="summary-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Participantes</div>
+        <div class="kpi-value" id="kpiParticipants">0</div>
+        <div class="kpi-sub" id="kpiPaidCount">0 pago(s)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cotas vendidas</div>
+        <div class="kpi-value" id="kpiQuotas">0</div>
+        <div class="kpi-sub" id="kpiQuotaValueSub">Cota: R$ 10,00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total arrecadado</div>
+        <div class="kpi-value" id="kpiTotalValue">R$ 0,00</div>
+        <div class="kpi-sub">Todas as cotas</div>
+      </div>
+      <div class="kpi-card kpi-received">
+        <div class="kpi-label">Valor já recebido</div>
+        <div class="kpi-value" id="kpiReceivedValue">R$ 0,00</div>
+        <div class="kpi-sub">Somente pagos</div>
+      </div>
+      <div class="kpi-card kpi-pending">
+        <div class="kpi-label">Valor pendente</div>
+        <div class="kpi-value" id="kpiPendingValue">R$ 0,00</div>
+        <div class="kpi-sub">Aguardando pagamento</div>
+      </div>
+    </section>
+
+    <!-- 1. INFORMAÇÕES DO BOLÃO -->
+    <section class="card" aria-labelledby="headingConfig">
+      <div class="card-header">
+        <h2 id="headingConfig">1. Informações do Bolão</h2>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <span class="label-text">Valor unitário da cota</span>
+          <div class="preview-box" id="quotaValueDisplay">R$ 10,00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PARTICIPANTES -->
+    <section class="card" aria-labelledby="headingParticipants">
+      <div class="card-header">
+        <h2 id="headingParticipants">2. Participantes</h2>
+      </div>
+
+      <div class="toolbar no-print">
+        <input
+          type="text"
+          id="searchParticipant"
+          class="search-input"
+          placeholder="Buscar participante por nome..."
+          aria-label="Buscar participante por nome"
+        />
+        <span id="participantCountLabel" class="muted-label"></span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nº</th>
+              <th>Nome</th>
+              <th class="text-center">Cotas</th>
+              <th class="text-right">Valor</th>
+              <th class="text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody id="participantsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. JOGOS E DEZENAS -->
+    <section class="card" aria-labelledby="headingGames">
+      <div class="card-header">
+        <h2 id="headingGames">3. Jogos e Dezenas Escolhidas</h2>
+      </div>
+
+      <div id="gamesList" class="games-list"></div>
+      <div id="gamesFooter" class="games-footer" style="display: none;">
+        <span id="gamesTotalCount">Total de jogos: 0</span>
+        <span id="gamesTotalCost">Total apostado: R$ 0,00</span>
+      </div>
+    </section>
+
+    <!-- 4. RESULTADO CONFERIDO -->
+    <section class="card" aria-labelledby="headingResult">
+      <div class="card-header">
+        <h2 id="headingResult">4. Resultado Conferido</h2>
+      </div>
+      <p class="section-desc">
+        Dezenas sorteadas informadas para conferência automática nos jogos acima:
+      </p>
+      <div id="resultBallsDisplay" class="balls-row" aria-label="Dezenas sorteadas">
+        <span class="muted-label">Resultado ainda não informado.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Firebase Realtime Database (SDK Compat via CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
